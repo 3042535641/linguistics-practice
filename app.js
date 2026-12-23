@@ -28,8 +28,12 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,k=>({'&':'&amp;','<':'&lt;','>':'&
 const names={A:'导论与语音音系',B:'形态学',C:'句法学',D:'前四讲综合卷',E:'语义学',F:'语用学',G:'语言与社会',H:'语言与文化',I:'母语习得',J:'第二语言习得',N:'名词解释',S:'简答题'};
 const titles=['Introduction & Phonology','Morphology','Syntax','Review · Units 1–4','Semantics','Pragmatics','Language & Society','Language & Culture','First Language Acquisition','Second Language Acquisition'];
 const types=['单选','判断','填空','名词解释','简答'],task=['单项选择','判断正误','填空题','名词解释','简答题'],icons=['radio','judge','pen','book','talk'],weights=[1,1,2,3,8],nums=[25,26,5,5,3];
-const note={B01:'原题措辞有误 · 记 multi-',B04:'按平台选 A，按定义选 C', 'D21.13':'平台填 prefix，术语为 cranberry morpheme','D21.17':'平台填 bound，按功能也可说 derivational','D21.19':'按完整术语填 phrase structure','G31.07':'平台填 channel，教材三变量用 tenor',I30:'按课件倾向 T，按术语区分为 F',I09:'第一语言关键期，C 最精确','J11.07':'英式与美式均计对'};
-const variant={'I31.01':['behaviourist'],'J11.07':['fossilization'],'F21.01':['contextualised'],'E26.06':['cotext'],'B16.05':['5'],'B16.10':['2']};
+const note={B01:'原题措辞有误 · 记 multi-',B04:'按平台选 A，按定义选 C', 'D21.13':'平台填 prefix，术语为 cranberry morpheme','D21.17':'平台填 bound，按功能也可说 derivational','D21.19':'按完整术语填 phrase structure','G31.07':'平台填 channel，教材三变量用 tenor',I30:'作业判 T，教材区分阅读与书写困难',I09:'第一语言关键期，C 最精确','J11.07':'平台写 fossilization，本站兼收英式拼写',
+ I08:'作业选 A，课件同一句列在 Stage 2',
+ 'I31.01':'平台拼写疑似漏字，规范英式拼写为 behaviourist',
+ J07:'单选按平台选 A，判断题 J21 记 T',
+ J10:'单选按平台选 A，判断题 J30 记 T'};
+const variant={'J11.07':['fossilisation'],'F21.01':['contextualised'],'E26.06':['cotext'],'B16.05':['5'],'B16.10':['2']};
 const by=Object.fromEntries(questions.map(q=>[q.id,q])),ids=questions.map(q=>q.id),base=ids.slice(0,370);
 const isSound=id=>/^A01\.(0[89]|1\d)$|^A(0[5-9]|1[012]|2[2-7])$|^D(0[5-9]|1[0-3]|2[456])$|^D21\.(0[4-9]|1[012])$/.test(id);
 const filters={all:base,sound:base.filter(isSound),note:Object.keys(note)};
@@ -92,14 +96,14 @@ function home(){
  ${foot()}</div>`);
 }
 function qr(){modal(`<h2>扫码练习</h2><img class="code" alt="网站二维码" src="./qr.png"><p>用手机或平板扫码打开题库。建议在系统浏览器中打开，添加到主屏幕，方便下次练习。</p><a class="url" href="${url}">${url}</a>${button('copy','复制网址','mainBtn wide')}`)}
-function settings(){modal(`<h2>进度与题库说明</h2><p>370 个作业作答点按 A–J 编号，每个空单独练。A–H 按批改页判分，I、J 按课件和教材给出建议答案。另有 60 个名词、12 道自编简答练习，模拟分数仅供复习。</p><p>首页正确率按已练作业的最近一次表现计算。答对或自评满分后转入已订正。换设备时，先导出练习记录，再在另一台设备导入。合并时保留较新的作答及两边的收藏，不会同步未交卷的内容。导出文件含错答文本，请自行保管。</p><div class="actions">${button('export',ic('save')+'导出记录','mainBtn')+button('import','导入记录','lite')}</div><input id="upload" hidden type="file" accept=".json,application/json">`)}
+function settings(){modal(`<h2>进度与题库说明</h2><p>370 个作业作答点按 A–J 编号，每个空单独练。所有作业答案均已核对批改页。I、J 两组按 12 月 23 日公布的答案更新，争议题见「易混与勘误」。另有 60 个名词、12 道自编简答练习，模拟分数仅供复习。</p><p>首页正确率按已练作业的最近一次表现计算。答对或自评满分后转入已订正。换设备时，先导出练习记录，再在另一台设备导入。合并时保留较新的作答及两边的收藏，不会同步未交卷的内容。导出文件含错答文本，请自行保管。</p><div class="actions">${button('export',ic('save')+'导出记录','mainBtn')+button('import','导入记录','lite')}</div><input id="upload" hidden type="file" accept=".json,application/json">`)}
 let fixedTab=false;
 const fixed=()=>ids.filter(k=>historyOf(k)?.ok&&historyOf(k).miss);
 function mistake(k){
  const q=by[k],h=historyOf(k),opts=q.o?'<ol type="A">'+q.o.map(([en,cn],i)=>'<li>'+esc(q.t==='判断'?['T · True','F · False'][i]:en)+(state.cn?'　'+esc(cn):'')+'</li>').join('')+'</ol>':'';
  return `<details><summary>错过 ${h.miss||1} 次　·　回看错答与解析</summary>
  ${opts}<p class="red">上次错答　${esc(h.previous||'未作答')}</p>
- <p class="green">${subject(q)||'IJ'.includes(k[0])?'参考答案':'作业答案'}　${esc(q.a)}</p>
+ <p class="green">${subject(q)?'参考答案':'作业答案'}　${esc(q.a)}</p>
  ${note[k]?`<p class="red">${note[k]}</p>`:''}<p>${esc(q.w)}</p>${q.fix?`<p>改正句　${esc(q.fix)}</p>`:''}${k==='S01'?'<img class="tree" alt="参考句法树" src="tree.svg">':''}
  ${button('redo','单独重做这题 '+ic('next',16),'textBtn',k)}</details>`
 }
@@ -127,8 +131,24 @@ function results(){
 
 const norm=s=>String(s).normalize('NFKC').toLowerCase().trim().replace(/[‐‑‒–—]/g,'-').replace(/\s+/g,' ').replace(/[.。]$/,'').replace(/\s*-\s*/g,'-');
 function matches(q,val){return [q.a,...(variant[q.id]||[])].some(a=>norm(a)===norm(val))}
+const keyEdition='2026-12-23';
+const replacedKeys={I08:'B',J07:'D',J10:'C','I31.01':'旧版认可的规范拼写（未保留原输入）'};
+function reconcile(record){
+ if(record.keyEdition===keyEdition)return;
+ for(const [id,old] of Object.entries(replacedKeys)){
+  for(const s of Object.values(record.sessions||{})){
+   if(s.grades?.[id]!=null)s.grades[id]=matches(by[id],s.ans[id]||'')?points(by[id]):0;
+  }
+  const h=record.history[id];
+  if(!h)continue;
+  if(h.ok){h.ok=false;h.previous=old;h.miss=(h.miss||0)+1}
+  else if(matches(by[id],h.previous||''))h.ok=true;
+ }
+ record.keyEdition=keyEdition;
+}
+reconcile(state);
 function examSet(){
- const pool=i=>filters['t'+i].filter(k=>!['D21.13','B04','I30','G31.07','B01','D21.17'].includes(k));
+ const pool=i=>filters['t'+i].filter(k=>!['D21.13','B04','I30','G31.07','B01','D21.17','I08','I31.01','J07','J10'].includes(k));
  return nums.flatMap((n,i)=>{
   let src=pool(i);
   if(i===4)return ['S01',...shuffle(src.slice(1)).slice(0,2)];
@@ -173,11 +193,11 @@ function selfGrade(q){
  <div class="grades">${Array.from({length:n+1},(_,i)=>button('grade',i,mark===i?'active':'',i,`aria-label="自评 ${i} 分"`)).join('')}</div></div>`
 }
 function feedback(q){
- const v=active.grades[q.id],ok=v===points(q),sub=subject(q),adv='IJ'.includes(q.id[0]);
- const label=sub?'参考答案':(adv?'建议答案':note[q.id]?'作业填法':'正确答案');
+ const v=active.grades[q.id],ok=v===points(q),sub=subject(q);
+ const label=sub?'参考答案':(note[q.id]?'作业答案':'正确答案');
  const answer=q.t==='判断'?(q.a==='T'?'True · 正确':'False · 错误'):q.a;
  return `<section class="feedback ${!ok&&!sub?'incorrect':''}" id="feedback"><div class="spread">
- <b>${sub?(v==null?'待自评':`自评 ${v} / ${points(q)} 分`):(ok?'回答正确':answered(q.id)?'回答有误':'未作答')}</b><small>${sub?'自评练习':adv?'课件与教材推定':'按作业批改页'}</small></div>
+ <b>${sub?(v==null?'待自评':`自评 ${v} / ${points(q)} 分`):(ok?'回答正确':answered(q.id)?(note[q.id]?'与作业答案不同':'回答有误'):'未作答')}</b><small>${sub?'自评练习':'按作业批改页'}</small></div>
  ${note[q.id]?`<div class="attention">${ic('info',17)}${note[q.id]}</div>`:''}
  <div class="answer">${label}　<strong lang="en">${esc(answer)}</strong></div>
  ${q.fix?`<p class="corrected">改正原句<br><span lang="en">${esc(q.fix)}</span></p>`:''}
@@ -213,7 +233,7 @@ function play(keep=false){
  mount(`<div class="desk"><div class="spread crumb"><span>${captions[mode]}　<b>${idx+1}</b> / ${n}</span>${button('sheet',ic('grid',16)+'答题卡','textBtn')}</div>
  ${progress(idx+1,n)}
  <article class="paper quiz">
- <div class="spread"><div class="qline">${tag(task[type(q)])} ${k}　${exam?points(q)+' 分':names[k[0]]} ${!sub&&'IJ'.includes(k[0])?' · 建议答案':''}</div>${button('favorite',ic('star',24,!!state.stars[k]),'icon favorite '+(state.stars[k]?'fav':''),k,`aria-label="收藏此题" aria-pressed="${!!state.stars[k]}"`)}</div>
+ <div class="spread"><div class="qline">${tag(task[type(q)])} ${k}　${exam?points(q)+' 分':names[k[0]]} ${'IJ'.includes(k[0])?' · 已核对批改页':''}</div>${button('favorite',ic('star',24,!!state.stars[k]),'icon favorite '+(state.stars[k]?'fav':''),k,`aria-label="收藏此题" aria-pressed="${!!state.stars[k]}"`)}</div>
  ${focus}<h2 class="prompt" lang="en">${esc(q.e)}</h2>
  ${state.cn?`<p class="translation">${esc(q.z)}</p>`:''}
  ${field(q)}
@@ -268,13 +288,14 @@ function next(){
 }
 
 function backup(){
- let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({app:key,history:state.history,stars:state.stars})],{type:'application/json'}));a.download='语言学练习记录.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),10000)
+ let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({app:key,keyEdition,history:state.history,stars:state.stars})],{type:'application/json'}));a.download='语言学练习记录.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),10000)
 }
 async function restore(file){
  if(!file)return;
  try{
   if(file.size>1e6)throw Error();
   let data=JSON.parse(await file.text());if(data.app!==key||!data.history||!data.stars)throw Error();
+  reconcile({history:data.history,keyEdition:data.keyEdition});
   for(const id of ids){
    const v=data.history[id];
    if(v&&typeof v.ok==='boolean'&&Number.isSafeInteger(v.date)&&v.date>(historyOf(id)?.date||0))state.history[id]={ok:v.ok,date:v.date,miss:Math.max(historyOf(id)?.miss||0,Number.isSafeInteger(v.miss)?v.miss:0),previous:String(v.previous||'').slice(0,1300)};

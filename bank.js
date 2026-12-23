@@ -5208,8 +5208,8 @@ const questions = [
   "t": "单选",
   "e": "In the study of negation, the utterance “I no want envelope” belongs to ____.",
   "z": "I no want envelope 属于否定习得的哪一阶段？",
-  "a": "B",
-  "w": "第 6 页例句中，no 已经跟在主语 I 后面，进入句内，却还没用上 don’t。所以更符合第二阶段，选 B。",
+  "a": "A",
+  "w": "原题按批改页选 A（Stage 1）。第 9 讲第 6 页却把同一句 I no want envelope 放在 Stage 2（B）。按课件分析，no 已经放进句中，跟在主语 I 后面。Stage 1 的例子是 No singing song，否定词放在整句前面。",
   "o": [
    [
     "Stage 1",
@@ -5637,7 +5637,7 @@ const questions = [
   "e": "Dysgraphia refers to disorders in reading and writing.",
   "z": "dysgraphia 同时指阅读和书写障碍。",
   "a": "T",
-  "w": "按通常的术语区分，选 F 有依据。第 9 页课件把读写困难合写在 dysgraphia 下，所以若逐字照课件出题，倾向 T。教材第 153 页把 dyslexia 和 dysgraphia 分列，分别对应阅读与书写困难。",
+  "w": "本题平台判 T，沿用第 9 讲第 9 页的合写方式。教材第 153 页把阅读困难 dyslexia 和书写困难 dysgraphia 分开。碰到单独问 writing difficulty 的题，记住 dysgraphia 中的 graph 和书写有关。",
   "o": [
    [
     "True",
@@ -5654,8 +5654,8 @@ const questions = [
   "t": "填空",
   "e": "The ________ view of language acquisition is associated with B. F. Skinner.",
   "z": "Skinner 对应哪种习得观？",
-  "a": "behaviorist",
-  "w": "Skinner 通过模仿、强化和习惯解释语言学习，因此完整搭配为 the behaviorist view。这里沿用课件的美式拼写。"
+  "a": "Bhaviourist",
+  "w": "平台公布的是 Bhaviourist，开头的 B 后疑似漏了 e。该页把 behaviorist 判错了。平时写英文用 behaviourist（英式）或 behaviorist（美式）。Skinner 用模仿、强化和习惯形成解释语言学习，这就是行为主义观点。"
  },
  {
   "id": "I31.02",
@@ -5679,7 +5679,7 @@ const questions = [
   "e": "Jim’s a hearing child of deaf parents. He has little contact with spoken language. It was assessed that Jim had unusual word order and expressions at the very beginning, but his comprehension improved dramatically after repeated corrections. This indicated that children learn language structure only when input is at a level they can ________.",
   "z": "Jim 的例子表明，输入要达到儿童能怎样处理的水平？",
   "a": "process",
-  "w": "understand 意思接近。第 5 页和教材第 144 页强调孩子能加工输入，所以建议照原文填 process。can 后面正好接动词原形。"
+  "w": "批改页给出的词是 process（加工），understand 在这道填空里没有得分。想想 Jim，输入调整到他能加工的水平后，理解才明显改善。can 后接动词原形。"
  },
  {
   "id": "I31.05",
@@ -5890,8 +5890,8 @@ const questions = [
   "t": "单选",
   "e": "According to Corder (1967), learners’ errors are significant because they ____.",
   "z": "Corder 认为学习者的错误有哪些价值？",
-  "a": "D",
-  "w": "教师借错误发现还要教什么，研究者借它观察学习过程，学习者也能借它检验自己归纳的规则。三项都成立，所以选 D。",
+  "a": "A",
+  "w": "批改页选 A。比如学生反复漏写第三人称 -s，老师就知道该补讲什么。第 10 讲第 4 页还提到研究者能观察学习过程。按 Corder 的完整观点，学习者也可借偏误检验假设，因此 D 有理论依据。对应判断题 J21 判 T。",
   "o": [
    [
     "tell the teacher what needs to be taught",
@@ -5968,8 +5968,8 @@ const questions = [
   "t": "单选",
   "e": "In Krashen’s Input Hypothesis, comprehensible input is described as ____.",
   "z": "克拉申在输入假说中，怎样表示可理解输入？",
-  "a": "C",
-  "w": "i 是已有水平，+1 是再往前一步。假设你听得懂 The nurse calls，配合“昨天”的图片又听懂 The nurse called，陌生的过去式就有机会借上下文学会。",
+  "a": "A",
+  "w": "这道单选平台给 A（i）。第 10 讲第 8 页说的是比当前水平略高、又能理解的输入。i 表示已有水平，往前一步写作 i + 1（C）。所以 J30 问“略高于现有水平”时，平台判 T。",
   "o": [
    [
     "i",
@@ -6042,8 +6042,8 @@ const questions = [
   "t": "填空",
   "e": "The three important characteristics of interlanguage are systematicity, permeability and ________.",
   "z": "中介语除系统性、可渗透性外还有什么？",
-  "a": "fossilisation",
-  "w": "fossilization 是教材第 160 页采用的美式拼法。第 7 页课件用英式 fossilisation。两种都指某些形式长期固定，平台是否兼收两种拼写未知。"
+  "a": "fossilization",
+  "w": "批改页给的是 fossilization，结尾记 -ization。第 10 讲第 7 页写作 fossilisation，两者都表示“石化”，例如学了多年仍反复漏掉第三人称 -s。本站兼收两种拼写，原题优先用 z。"
  },
  {
   "id": "J11.08",
@@ -6242,7 +6242,7 @@ const questions = [
   "e": "Corder (1967) argued that learners’ errors are significant for teachers, researchers and learners.",
   "z": "Corder 认为错误对师生和研究者都有意义。",
   "a": "T",
-  "w": "Corder 提到三个受益者。教师调整教学，研究者观察学习过程，学习者检验假设，因此题目列出的三方都成立。",
+  "w": "批改页判 T。偏误让教师知道该补教什么，让研究者观察学习过程，也让学习者检验假设。J07 的单选只给 A，这里问三方是否都能受益，三方都算。",
   "o": [
    [
     "True",
@@ -6407,7 +6407,7 @@ const questions = [
   "e": "In Krashen’s theory, comprehensible input is slightly above the learner’s current level.",
   "z": "克拉申的可理解输入略高于现有水平。",
   "a": "T",
-  "w": "材料略高于当前水平，同时还能借助语境理解，正是 J10 的 i + 1。只有难度高、整体听不懂，就失去了 comprehensible 这个条件。",
+  "w": "本题平台判 T。i 指现有水平，+1 指稍高一步。比如已经听懂现在时，借助“昨天”的语境又听懂了带过去式的新句子，就是 i + 1 的例子。J10 单选的批改页另给 A（i）。",
   "o": [
    [
     "True",
